@@ -1,0 +1,58 @@
+{
+  "slug": "aztech-test",
+  "business_name": "AZTech Doors & Windows",
+  "domain": "azwindowsanddoors.com",
+  "agent_name": "Alex",
+  "agent_role": "AI sales assistant",
+  "widget_key": "hania_13cb8893",
+  "data_date": "30 Nov 2026",
+  "hero_headline": "The window question comes after hours.",
+  "hero_emphasis": "Alex answers now.",
+  "hero_lead": "A homeowner is comparing window styles, installation options and estimates after your phone line closes. Alex answers from AZTech's own information, helps them narrow the next step, and points them to the estimate form. Backed by more than 25 years of experience.",
+  "hero_cta": "Ask Alex what homeowners ask",
+  "facts": [
+    "More than 25 years of experience",
+    "Window and door styles explained",
+    "GTA and Golden Horseshoe service area"
+  ],
+  "chips": [
+    {"label": "Compare window styles", "question": "Which window styles do you offer, and how do I choose one for my home?"},
+    {"label": "Explore door options", "question": "What entry door materials and glass options are available?"},
+    {"label": "Ask about an estimate", "question": "How do I request an estimate for replacement windows?"},
+    {"label": "Order in progress", "question": "Where is the Inquire About An Order In Progress form?"}
+  ],
+  "pain_eyebrow": "The lead that waits until morning",
+  "pain_story": "It is 8:12 PM. A homeowner has finally sat down to compare replacement windows. They still need to know which styles fit, what installation involves, and how to request an estimate. Your office is closed. The unanswered question sits there until morning, while the homeowner keeps searching.",
+  "pain_closer": "When the answer waits, the next search is one tap away.",
+  "inbox_time": "8:12 PM",
+  "inbox_label": "After the phone line closes",
+  "inbox": [
+    {"channel": "Website", "time": "8:12 PM", "text": "Which window style works for a replacement?"},
+    {"channel": "Website", "time": "8:19 PM", "text": "Can I ask about an estimate tonight?"},
+    {"channel": "Website", "time": "8:26 PM", "text": "I have an order in progress. Where do I ask?"}
+  ],
+  "icp_headline": "Three homeowners, three questions that need answers.",
+  "icp_lead": "From drafty windows to an order already underway, Alex helps customers find relevant AZTech information and reach the right next step.",
+  "icps": [
+    {"who": "Window replacement", "title": "The homeowner tired of drafty rooms", "pain": "They have to sort through styles and installation approaches before asking for an estimate. When that first question arrives after hours, getting started can wait.", "fix": "Alex explains the listed window styles and replacement options, asks a concise question about the project, and directs the homeowner to AZTech's estimate form.", "question": "My windows are drafty. What styles and installation options do you offer?"},
+    {"who": "Entry and patio doors", "title": "The homeowner comparing door options", "pain": "Steel or fiberglass? What about glass, security and financing? Without a quick answer, a detailed decision can stall before the homeowner requests an estimate.", "fix": "Alex explains the published materials and options, distinguishes stated promotions from terms that need confirmation, and shares the estimate contact page.", "question": "What entry door materials, security glass and financing options do you have?"},
+    {"who": "Existing customer", "title": "The customer checking an order in progress", "pain": "They need the right route to ask the team about an active order. Unsupported assumptions about form fields only add friction and confusion.", "fix": "Alex points to the exact Inquire About An Order In Progress form on the contact page and offers to take their name, phone, email and a short note for the team.", "question": "How do I ask AZTech about an order in progress?"}
+  ],
+  "does": [
+    {"title": "Answer from AZTech", "text": "Explain listed products, styles and features using information from the business's website."},
+    {"title": "Narrow the project", "text": "Ask a short question about the homeowner's project, product and service area."},
+    {"title": "Guide the next step", "text": "Point estimate requests to the contact page and help active customers find the named order form."},
+    {"title": "Capture a follow-up", "text": "Offer to take a name, phone, email and short note when the team needs to follow up."},
+    {"title": "Hand off the unknowns", "text": "Leave prices, eligibility, order specifics and other unlisted details for the AZTech team to confirm."}
+  ],
+  "faq": [
+    {"q": "Will Alex quote a window or door price?", "a": "No product prices are listed on the pages reviewed. Alex directs the homeowner to request an AZTech estimate instead of inventing a number."},
+    {"q": "Can Alex answer after hours?", "a": "Yes. Alex answers customer questions 24/7 in seconds, using information from AZTech's website and rules."},
+    {"q": "What if a customer has an order in progress?", "a": "Alex points them to the Inquire About An Order In Progress form on AZTech's contact page and offers to take their name, phone, email and a short note for the team."},
+    {"q": "Does the team lose control of conversations?", "a": "No. You can see every conversation and step in at any time. Alex routes hard cases to the team with details collected."}
+  ],
+  "close_headline": "The next homeowner is deciding after hours.",
+  "close_lead": "Try Alex with the questions your customers ask about windows, doors and active orders. See what a prompt answer looks like before the next lead has to wait for morning.",
+  "close_cta": "Test Alex with a real question",
+  "brief": "Private AZTech Doors & Windows demo focused on helping homeowners choose windows and doors and guiding existing customers to the stated order form."
+}
