@@ -1,0 +1,8 @@
+{
+  "client_id": "https://raw.githubusercontent.com/watraders/hania-demo-pages/claude/project-thread-16rkxn/oauth/n8n-waqas-client.json",
+  "client_name": "n8n (Waqas test)",
+  "redirect_uris": ["https://n8n.waqasamjad.com/rest/oauth2-credential/callback"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none"
+}
