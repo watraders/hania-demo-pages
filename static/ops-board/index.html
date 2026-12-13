@@ -185,8 +185,11 @@ th{color:var(--ink-3);font-weight:600;font-size:12px}
 @media (max-width:560px){
   .wrap{padding:0 16px}
   .hero{padding-top:36px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kpi .value{font-size:32px}
-  .spark{width:84px}
+  .kpi .row{flex-direction:column;align-items:stretch;gap:10px}
+  .delta{white-space:normal}
+  .spark{width:100%}
   .ch{grid-template-columns:1fr;gap:8px}
   .cta{grid-template-columns:1fr}
   .top .pill{display:none}
