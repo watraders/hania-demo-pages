@@ -119,6 +119,9 @@ def error_page(slug, errs):
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
+    static = os.path.join(ROOT, "static")
+    if os.path.isdir(static):
+        shutil.copytree(static, OUT, dirs_exist_ok=True)  # hand-built pages, e.g. /ops-board/
     ok = bad = 0
     for path in sorted(glob.glob(os.path.join(ROOT, "prospects", "*.json"))):
         slug = os.path.basename(path)[:-5]

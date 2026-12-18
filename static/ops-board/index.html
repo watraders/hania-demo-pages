@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ops board, kept current by a Hania agent (sample data)</title>
+<meta name="description" content="A live-style ops board that a Hania agent refreshes every morning from your CRM and outreach tools. Sample data.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FEFBF8; --card:#FFFFFF; --line:#EFE7DF; --line-strong:#E2D6CB;
+  --ink:#16100C; --ink-2:#6B655F; --ink-3:#766E67;
+  --brand:#F58967; --brand-ink:#B5492A; --brand-soft:#FDEEE7;
+  --s1:#f4a185; --s2:#e8774f; --s3:#c4532f; --s4:#8f3a20;
+  --good:#0aac23; --good-ink:#006c10; --warn:#fbb315; --warn-ink:#8a5a00; --serious:#f18a59; --serious-ink:#a1421b; --crit:#dc3c3d;
+  --shadow:0 1px 2px rgba(22,16,12,.04),0 8px 24px -12px rgba(22,16,12,.12);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --bg:#17120F; --card:#211B17; --line:#2E2621; --line-strong:#3B312A;
+    --ink:#F6EFE9; --ink-2:#B3A89E; --ink-3:#8C8178;
+    --brand:#F58967; --brand-ink:#F7A486; --brand-soft:#3A241B;
+    --s1:#a8432a; --s2:#d9603b; --s3:#f58967; --s4:#f9c0a8;
+    --good-ink:#5fd36f; --warn-ink:#fbc54a; --serious-ink:#f5a37d;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 28px -14px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#17120F; --card:#211B17; --line:#2E2621; --line-strong:#3B312A;
+  --ink:#F6EFE9; --ink-2:#B3A89E; --ink-3:#8C8178;
+  --brand:#F58967; --brand-ink:#F7A486; --brand-soft:#3A241B;
+  --s1:#a8432a; --s2:#d9603b; --s3:#f58967; --s4:#f9c0a8;
+  --good-ink:#5fd36f; --warn-ink:#fbc54a; --serious-ink:#f5a37d;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 28px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif;font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font:700 17px "Inter Tight",sans-serif;text-decoration:none}
+.logo img{width:28px;height:28px;border-radius:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line-strong);color:var(--ink-2);background:var(--card)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font:600 14px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{box-shadow:0 6px 18px -6px rgba(22,16,12,.45)}
+.btn-ghost{background:var(--card);border-color:var(--line-strong);color:var(--ink)}
+.icon-btn{width:40px;padding:0}
+.btn:focus-visible,.icon-btn:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* hero */
+.hero{padding:56px 0 28px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--brand-ink);background:var(--brand-soft);padding:6px 12px;border-radius:999px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(10,172,35,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,172,35,.45)}70%{box-shadow:0 0 0 8px rgba(10,172,35,0)}100%{box-shadow:0 0 0 0 rgba(10,172,35,0)}}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.04;margin:18px 0 14px;max-width:820px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:var(--ink-2);max-width:660px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:13px;color:var(--ink-3)}
+.meta b{color:var(--ink-2);font-weight:600}
+
+/* grid + cards */
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,1fr);margin:28px 0 16px}
+.two{grid-template-columns:1.35fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+.card-h h2{font-size:18px}
+.card-h .sub{font-size:13px;color:var(--ink-3)}
+.section{margin:16px 0}
+
+/* kpi tile */
+.kpi .label{font-size:13px;color:var(--ink-2);font-weight:500;display:flex;align-items:center;gap:6px}
+.kpi .value{font:700 40px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:12px 0 10px}
+.kpi .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.delta{font-size:12.5px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.delta.up{color:var(--good-ink)} .delta.down{color:var(--serious-ink)} .delta.flat{color:var(--ink-3)}
+.spark{width:96px;height:36px;overflow:visible;flex:none}
+.spark path.l{fill:none;stroke:var(--brand);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spark path.a{fill:url(#sparkFill)}
+.spark circle{fill:var(--brand);stroke:var(--card);stroke-width:2}
+
+/* funnel */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2);margin:-6px 0 16px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.ch{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ch:first-of-type{border-top:0}
+.ch-name{font-weight:600;font-size:14px}
+.ch-name small{display:block;color:var(--ink-3);font-weight:500;font-size:12px;margin-top:2px}
+.bars{display:grid;gap:5px}
+.bar-row{display:grid;grid-template-columns:1fr 64px;gap:10px;align-items:center}
+.bar-track{height:12px;position:relative}
+.bar{height:12px;border-radius:0 4px 4px 0;transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .15s;min-width:3px;cursor:default}
+.bar:hover{filter:brightness(1.08) saturate(1.1)}
+.bar-val{font-size:12.5px;color:var(--ink-2);text-align:right}
+.bar-val b{color:var(--ink);font-weight:600}
+.bar-val span{color:var(--ink-3);margin-left:4px}
+
+/* pipeline */
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.col{background:color-mix(in srgb,var(--bg) 70%,var(--card));border:1px solid var(--line);border-radius:14px;padding:12px;min-height:100%}
+.col-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.count{min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:var(--card);border:1px solid var(--line-strong);display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink)}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:8px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.deal:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line-strong)}
+.deal b{display:block;font-size:13.5px;font-weight:600;line-height:1.3}
+.deal span:not(.tag){display:block;font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.35}
+.tag{display:inline-flex;align-items:center;gap:4px;margin-top:8px;height:22px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--line-strong);color:var(--ink-2)}
+.tag.new{color:var(--brand-ink);border-color:color-mix(in srgb,var(--brand) 45%,transparent);background:var(--brand-soft)}
+.tag.late{color:var(--serious-ink);border-color:color-mix(in srgb,var(--serious) 50%,transparent)}
+.tag.won{color:var(--good-ink);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+
+/* lists */
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0;padding-top:2px}
+.stack{display:grid;gap:16px;align-content:start}
+.ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-ink);flex:none}
+.ico svg{width:16px;height:16px}
+.list .t{font-size:14px;font-weight:600;line-height:1.35}
+.list .d{font-size:13px;color:var(--ink-2);margin-top:2px}
+.age{font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:3px 8px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2)}
+.age.warn{color:var(--warn-ink);border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
+.age.serious{color:var(--serious-ink);border-color:color-mix(in srgb,var(--serious) 55%,transparent)}
+.age svg{width:12px;height:12px}
+
+/* table view */
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);list-style:none;display:inline-flex;align-items:center;gap:6px;border-radius:6px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+details[open] summary::before{transform:rotate(45deg)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink-3);font-weight:600;font-size:12px}
+
+/* cta */
+.cta{margin:40px 0 24px;border-radius:24px;padding:44px clamp(24px,5vw,56px);background:var(--ink);color:var(--bg);display:grid;grid-template-columns:1.4fr auto;gap:24px;align-items:center;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(245,137,103,.45),transparent 65%);pointer-events:none}
+.cta h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1}
+.cta h2 em{font-style:normal;color:var(--brand)}
+.cta p{color:color-mix(in srgb,var(--bg) 72%,transparent);margin:12px 0 0;max-width:560px}
+.cta .btn-primary{background:var(--brand);color:#16100C;height:48px;padding:0 22px;font-size:15px;position:relative;z-index:1}
+.foot{padding:8px 0 48px;font-size:12.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* tooltip */
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:10px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;max-width:240px}
+.tip.on{opacity:1;transform:none}
+.tip b{font-weight:600}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .bar{transition:none}
+  .live{animation:none}
+}
+@media (forced-colors:active){.bar{forced-color-adjust:none;border:1px solid CanvasText}}
+
+@media (max-width:980px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr}
+  .board{grid-template-columns:repeat(5,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .col{scroll-snap-align:start}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding-top:36px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi .value{font-size:32px}
+  .kpi .row{flex-direction:column;align-items:stretch;gap:10px}
+  .delta{white-space:normal}
+  .spark{width:100%}
+  .ch{grid-template-columns:1fr;gap:8px}
+  .cta{grid-template-columns:1fr}
+  .top .pill{display:none}
+  .card{padding:18px}
+  .card-h{flex-direction:column;align-items:flex-start;gap:4px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sparkFill" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#F58967" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#F58967" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://hania.ai" aria-label="Hania.ai home"><img src="https://hania.ai/icon.svg" alt="" width="28" height="28">hania.ai</a>
+    <span class="pill" title="All figures on this page are made up for illustration"><span class="dot"></span>Sample data</span>
+    <div class="spacer"></div>
+    <button class="btn btn-ghost icon-btn" id="theme" aria-label="Switch light or dark mode" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="btn btn-primary" href="https://hania.ai/console/?plan=free">Build yours free</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <span class="eyebrow"><span class="live" aria-hidden="true"></span>Refreshed by agent today, 9:30 AM</span>
+    <h1>Your whole pipeline on one page. <em>Updated before you wake up.</em></h1>
+    <p>Every morning a Hania agent reads your CRM and your outreach tools, updates this board, and emails you the three things that need you today. Nobody copies numbers into a spreadsheet.</p>
+    <div class="meta"><span><b>Sources:</b> CRM, cold email, LinkedIn inbox</span><span><b>Runs:</b> daily, 9:30 AM</span><span><b>Example company:</b> a home services business</span></div>
+  </section>
+
+  <section class="grid kpis" aria-label="Headline numbers">
+    <article class="card kpi reveal" data-k="0"></article>
+    <article class="card kpi reveal" data-k="1"></article>
+    <article class="card kpi reveal" data-k="2"></article>
+    <article class="card kpi reveal" data-k="3"></article>
+  </section>
+
+  <section class="grid two section">
+    <article class="card reveal" aria-labelledby="fh">
+      <div class="card-h"><h2 id="fh">Outreach funnel</h2><span class="sub">Last 7 days, by channel</span></div>
+      <div class="legend" id="legend"></div>
+      <div id="funnel"></div>
+      <details>
+        <summary>Show as table</summary>
+        <table id="ftable"><thead><tr><th>Channel</th><th>Sent</th><th>Replied</th><th>Interested</th><th>Booked</th></tr></thead><tbody></tbody></table>
+      </details>
+    </article>
+
+<div class="stack">
+    <article class="card reveal" aria-labelledby="wh">
+      <div class="card-h"><h2 id="wh">Waiting on you</h2><span class="sub" id="wsub"></span></div>
+      <ul class="list" id="waiting"></ul>
+    </article>
+<article class="card reveal" aria-labelledby="ch">
+    <div class="card-h"><h2 id="ch">What changed since yesterday</h2><span class="sub">From today's email</span></div>
+    <ul class="list" id="changes"></ul>
+  </article>
+</div>
+  </section>
+
+  <section class="card section reveal" aria-labelledby="ph">
+    <div class="card-h"><h2 id="ph">Deal pipeline</h2><span class="sub">Moved by people. The agent adds new leads and notes, never moves a card.</span></div>
+    <div class="board" id="board"></div>
+  </section>
+
+
+  <section class="cta reveal">
+    <div>
+      <h2>Most AI just answers. <em>Hania finishes the job.</em></h2>
+      <p>Build an agent that keeps your board current, flags what is stuck and tells you what to do first. Start on the free plan.</p>
+    </div>
+    <a class="btn btn-primary" href="https://hania.ai/console/?plan=free">Build yours free</a>
+  </section>
+
+  <footer class="foot">
+    <span>All names and figures on this page are sample data for illustration. They are not customer results.</span>
+    <span>&copy; Hania.ai</span>
+  </footer>
+</main>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- sample data (illustration only) ---------- */
+const KPIS = [
+  {label:"Replies this week", value:23, delta:"+6 vs last week", dir:"up", spark:[1,3,2,4,3,5,5], unit:"replies"},
+  {label:"Demos booked", value:5, delta:"+2 vs last week", dir:"up", spark:[0,1,0,1,1,0,2], unit:"demos"},
+  {label:"Open deals", value:14, delta:"3 new this week", dir:"flat", spark:[10,11,11,12,12,13,14], unit:"open deals"},
+  {label:"Waiting on you", value:4, delta:"Oldest: 6 days", dir:"down", spark:[2,2,3,3,4,5,4], unit:"items"}
+];
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const STAGES = ["Sent","Replied","Interested","Booked"];
+const FUNNEL = [
+  {name:"Cold email", note:"2 campaigns", v:[1240,31,9,3]},
+  {name:"LinkedIn", note:"Founder profile", v:[140,27,11,2]},
+  {name:"Website chat", note:"After-hours visitors", v:[96,41,14,4]},
+  {name:"Referrals", note:"Partners", v:[12,9,6,2]}
+];
+const WAITING = [
+  {t:"Approve proposal for Harbor HVAC", d:"Draft is ready. Needs your price sign-off.", age:6},
+  {t:"Reply to Summit Solar", d:"Asked about contract length on Thursday.", age:4},
+  {t:"Pick a time for Maple Ridge demo", d:"They offered Tue or Wed afternoon.", age:2},
+  {t:"Review new cold email copy", d:"Version 2 for roofing companies.", age:1}
+];
+const BOARD = [
+  {stage:"Discovery", deals:[
+    {n:"Pinecrest Siding", s:"Replied: “Send me more info”", tag:["new","New today"]},
+    {n:"Bluewater Plumbing", s:"Asked about pricing", tag:["new","New today"]},
+    {n:"Lakeside Kitchens", s:"Intro call to book"},
+    {n:"Westbrook Electric", s:"Referral from a partner"}]},
+  {stage:"Demo", deals:[
+    {n:"Maple Ridge Windows", s:"Demo built from their site", tag:["","Tue or Wed"]},
+    {n:"Oakridge Glass", s:"Demo done, follow-up due", tag:["late","1 day late"]},
+    {n:"Ironwood Fencing", s:"Demo Thursday, 3 PM"}]},
+  {stage:"Proposal", deals:[
+    {n:"Harbor HVAC", s:"Waiting on your price sign-off", tag:["late","6 days"]},
+    {n:"Cedar & Stone Remodeling", s:"Sent Monday, opened twice"}]},
+  {stage:"Closing", deals:[
+    {n:"Summit Solar", s:"Contract length question"},
+    {n:"Northgate Doors", s:"Signing this week"}]},
+  {stage:"Won this month", deals:[
+    {n:"Brightline Roofing", s:"Live since the 3rd", tag:["won","Won"]}]}
+];
+const CHANGES = [
+  {i:"spark", t:"2 new hot leads added to Discovery", d:"Pinecrest Siding and Bluewater Plumbing replied overnight. Both are in the CRM with their reply saved word for word."},
+  {i:"clock", t:"Oakridge Glass follow-up is 1 day late", d:"Demo was Friday. No follow-up logged since."},
+  {i:"check", t:"Cold email replies up 6 on last week", d:"Most came from the roofing campaign."}
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => n.toLocaleString("en-US");
+const ICON = {
+  up:'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>',
+  down:'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>',
+  flat:'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 12h12"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  inbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 13l2.5-7h11L20 13v6H4z"/><path d="M4 13h4.5l1 2h5l1-2H20"/></svg>'
+};
+const tip = $("#tip");
+function showTip(html, x, y){ tip.innerHTML = html; tip.classList.add("on");
+  const r = tip.getBoundingClientRect(); let L = x + 14, T = y - r.height - 12;
+  if (L + r.width > innerWidth - 8) L = x - r.width - 14; if (T < 8) T = y + 16;
+  tip.style.left = L + "px"; tip.style.top = T + "px"; }
+function hideTip(){ tip.classList.remove("on"); }
+
+/* ---------- KPI tiles ---------- */
+document.querySelectorAll(".kpi").forEach(el => {
+  const k = KPIS[+el.dataset.k], W = 110, H = 36, p = 3;
+  const max = Math.max(...k.spark), min = Math.min(...k.spark), rng = (max - min) || 1;
+  const pts = k.spark.map((v,i) => [p + i*(W-2*p)/(k.spark.length-1), H - p - (v-min)/rng*(H-2*p)]);
+  const line = pts.map((q,i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join("");
+  const last = pts[pts.length-1];
+  el.innerHTML = `<div class="label">${esc(k.label)}</div>
+    <div class="row"><div><div class="value num" data-count="${k.value}">0</div>
+    <span class="delta ${k.dir}">${ICON[k.dir]}${esc(k.delta)}</span></div>
+    <svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(k.label)}, last 7 days: ${k.spark.join(", ")}">
+      <path class="a" d="${line}L${last[0]} ${H}L${pts[0][0]} ${H}Z"/><path class="l" d="${line}"/>
+      <circle cx="${last[0]}" cy="${last[1]}" r="4"/>
+      ${pts.map((q,i)=>`<rect x="${q[0]-8}" y="0" width="16" height="${H}" fill="transparent" data-i="${i}"/>`).join("")}
+    </svg></div>`;
+  el.querySelectorAll("rect").forEach(r => {
+    const i = +r.dataset.i;
+    r.addEventListener("mousemove", e => showTip(`<b>${DAYS[i]}</b>: ${k.spark[i]} ${esc(k.unit)}`, e.clientX, e.clientY));
+    r.addEventListener("mouseleave", hideTip);
+  });
+});
+
+/* ---------- funnel ---------- */
+$("#legend").innerHTML = STAGES.map((s,i)=>`<span><i style="background:var(--s${i+1})"></i>${s}</span>`).join("");
+$("#funnel").innerHTML = FUNNEL.map((c,ci) => {
+  const top = c.v[0];
+  return `<div class="ch"><div class="ch-name">${esc(c.name)}<small>${esc(c.note)}</small></div><div class="bars">` +
+    c.v.map((v,i) => {
+      const w = Math.max(v/top*100, 1.2), rate = i ? Math.round(v/c.v[i-1]*100) : null;
+      return `<div class="bar-row"><div class="bar-track"><div class="bar" style="width:${w}%;background:var(--s${i+1});transform:scaleX(0)"
+        data-c="${ci}" data-i="${i}" aria-hidden="true"></div></div><div class="bar-val num"><b>${fmt(v)}</b>${rate!==null?` <span>${rate}%</span>`:""}</div></div>`;
+    }).join("") + `</div></div>`;
+}).join("");
+document.querySelectorAll(".bar").forEach(b => {
+  const c = FUNNEL[+b.dataset.c], i = +b.dataset.i;
+  const conv = i ? `<br>${Math.round(c.v[i]/c.v[i-1]*100)}% of ${STAGES[i-1].toLowerCase()}` : "";
+  b.addEventListener("mousemove", e => showTip(`<b>${esc(c.name)}, ${STAGES[i]}</b>: ${fmt(c.v[i])}${conv}`, e.clientX, e.clientY));
+  b.addEventListener("mouseleave", hideTip);
+});
+$("#ftable tbody").innerHTML = FUNNEL.map(c => `<tr><td>${esc(c.name)}</td>${c.v.map(v=>`<td class="num">${fmt(v)}</td>`).join("")}</tr>`).join("");
+
+/* ---------- waiting ---------- */
+$("#wsub").textContent = `${WAITING.length} items, oldest ${Math.max(...WAITING.map(w=>w.age))} days`;
+$("#waiting").innerHTML = WAITING.map(w => {
+  const cls = w.age >= 5 ? "serious" : w.age >= 3 ? "warn" : "";
+  const lab = w.age >= 5 ? "Overdue, " : "";
+  return `<li><span class="ico">${ICON.inbox}</span><div><div class="t">${esc(w.t)}</div><div class="d">${esc(w.d)}</div></div>
+    <span class="age ${cls}">${cls?ICON.clock:""}${lab}${w.age} ${w.age===1?"day":"days"}</span></li>`;
+}).join("");
+
+/* ---------- board ---------- */
+$("#board").innerHTML = BOARD.map(col => `<div class="col"><div class="col-h"><span>${esc(col.stage)}</span><span class="count num">${col.deals.length}</span></div>` +
+  col.deals.map(d => `<div class="deal"><b>${esc(d.n)}</b><span>${esc(d.s)}</span>${d.tag?`<span class="tag ${d.tag[0]}">${esc(d.tag[1])}</span>`:""}</div>`).join("") + `</div>`).join("");
+
+/* ---------- changes ---------- */
+$("#changes").innerHTML = CHANGES.map(c => `<li><span class="ico">${ICON[c.i]}</span><div><div class="t">${esc(c.t)}</div><div class="d">${esc(c.d)}</div></div><span></span></li>`).join("");
+
+/* ---------- motion ---------- */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el){ const end = +el.dataset.count; if (reduce){ el.textContent = fmt(end); return; }
+  const t0 = performance.now(), dur = 900;
+  (function step(t){ const p = Math.min((t-t0)/dur,1), e = 1 - Math.pow(1-p,3); el.textContent = fmt(Math.round(end*e)); if (p<1) requestAnimationFrame(step); })(t0); }
+function enter(el){ el.classList.add("in");
+  el.querySelectorAll("[data-count]").forEach(countUp);
+  el.querySelectorAll(".bar").forEach((b,i) => setTimeout(()=>{ b.style.transform = "scaleX(1)"; }, reduce ? 0 : 60 + i*35)); }
+if ("IntersectionObserver" in window && !reduce){
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ enter(e.target); io.unobserve(e.target); } }), {threshold:.15});
+  document.querySelectorAll(".reveal").forEach((el,i) => { el.style.transitionDelay = (el.classList.contains("kpi") ? +el.dataset.k*70 : 0) + "ms"; io.observe(el); });
+} else document.querySelectorAll(".reveal").forEach(enter);
+
+/* ---------- theme toggle ---------- */
+const root = document.documentElement;
+const saved = localStorage.getItem("ops-theme"); if (saved) root.dataset.theme = saved;
+$("#theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark"; localStorage.setItem("ops-theme", root.dataset.theme);
+});
+</script>
+</body>
+</html>
