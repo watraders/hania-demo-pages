@@ -1,0 +1,59 @@
+{
+  "slug": "al-fatah",
+  "business_name": "Al-Fatah",
+  "domain": "alfatah.pk",
+  "agent_name": "Sana",
+  "agent_role": "AI shopping assistant",
+  "widget_key": "hania_bd9fd6510a55d2e3c28387d0f292182a45ce690b6b22e885",
+  "data_date": "20 Dec 2026",
+  "hero_headline": "Your shopper asks: single or carton?",
+  "hero_emphasis": "Sana gives the exact item and link.",
+  "hero_lead": "From a single 1.5 L Coke bottle to a 4.2 L air fryer or a 105 ml fragrance, Sana answers with listed price, online availability and the product link, then guides the shopper to checkout.",
+  "hero_cta": "Ask Sana what your shoppers ask",
+  "facts": [
+    "Sample grocery listings include single and carton packs",
+    "Air fryer listings include a 4.2 L model",
+    "Perfume listings include 105 ml options",
+    "Product links and checkout guidance in chat"
+  ],
+  "chips": [
+    {"label": "Grocery pack size", "question": "Coke 1.5 litre ki single bottle hai ya carton, aur price kya hai?"},
+    {"label": "Air fryer match", "question": "PKR 35,000 ke andar kaunsa air fryer online available hai?"},
+    {"label": "Perfume details", "question": "Armaf Club de Nuit Intense 105 ml ki price aur product link bhej dein."},
+    {"label": "Checkout help", "question": "Product cart mein add karne ke baad order kaise place karun?"}
+  ],
+  "pain_eyebrow": "The question that stalls the sale",
+  "pain_story": "It is after 9 PM. A shopper is ready to order, but pauses to ask whether the Coke is one bottle or a carton, whether the air fryer fits the budget, or where to find the perfume link. The answer waits. The shopper keeps scrolling.",
+  "pain_closer": "A ready shopper should not have to wait for the right product link.",
+  "inbox_time": "11:52 PM",
+  "inbox_label": "After hours",
+  "inbox": [
+    {"channel": "Website", "time": "11:40 PM", "text": "Coke 1.5L single bottle hai ya carton?"},
+    {"channel": "WhatsApp", "time": "11:46 PM", "text": "35 hazaar ke andar air fryer ka link?"},
+    {"channel": "Website", "time": "11:52 PM", "text": "Is perfume ki price aur size confirm kar dein."}
+  ],
+  "icp_headline": "Three kinds of shoppers. One exact answer.",
+  "icp_lead": "Sana helps shoppers choose from the loaded grocery, air fryer and perfume listings, with the variant and product link in the conversation.",
+  "icps": [
+    {"who": "Grocery households", "title": "Restocking pantry items and drinks", "pain": "A shopper cannot tell whether a listing is a single item or a multipack, or whether the listed price matches the pack they need.", "fix": "Sana states the listed pack and price together, distinguishes a single bottle from a carton, and shares the exact product link with checkout guidance.", "question": "Coke 1.5 litre ki single bottle chahiye, price aur link kya hai?"},
+    {"who": "Appliance shoppers", "title": "Comparing air fryers by budget and model", "pain": "A shopper wants a model within budget, but waits to compare listed prices and find a matching item.", "fix": "Sana recommends a matching loaded listing with its online price, shown availability and exact product link, without claiming branch stock.", "question": "PKR 35,000 ke andar kaunsa air fryer available hai?"},
+    {"who": "Fragrance shoppers", "title": "Choosing a perfume by brand, size or price", "pain": "A shopper comparing fragrances needs verified size, price and product details, not a guess about scent notes or stock.", "fix": "Sana gives details present in the loaded listing, shares the product link and says when a fragrance detail needs team confirmation.", "question": "Armaf Club de Nuit Intense 105 ml kitne ka hai?"}
+  ],
+  "does": [
+    {"title": "Finds the right listing", "text": "Sana narrows the loaded grocery, air fryer and perfume products around the shopper's need or budget."},
+    {"title": "Gets the variant right", "text": "She states the listed price with the exact size or pack, including the difference between a single bottle and a carton."},
+    {"title": "Shares the product link", "text": "The shopper gets the exact product page in chat, not a request to search the catalog themselves."},
+    {"title": "Guides checkout", "text": "Sana explains adding the chosen item to cart and proceeding through checkout using the published FAQ."},
+    {"title": "Handles unknowns honestly", "text": "If a detail is missing, she does not guess. She collects a name and phone or email so the team can follow up."}
+  ],
+  "faq": [
+    {"q": "Does Sana cover every product on Al-Fatah?", "a": "This demo is stocked with sampled Grocery Foods, air fryer and Perfume listings. Sana answers from those loaded products and gives their links."},
+    {"q": "Does online availability confirm a branch has stock?", "a": "No. Sana describes the online listing only. She does not claim branch inventory or branch-stock lookup."},
+    {"q": "Can Sana confirm delivery for a shopper's area?", "a": "She explains the published delivery information, but asks the team to confirm area-specific eligibility rather than promising a date or coverage."},
+    {"q": "What if a shopper asks about a detail not listed?", "a": "Sana says the team needs to confirm and collects the shopper's name and phone or email for follow-up."}
+  ],
+  "close_headline": "Do not leave a ready shopper waiting.",
+  "close_lead": "Try the real Al-Fatah questions shoppers ask after hours. See Sana identify the pack, share the product link and guide checkout in the chat.",
+  "close_cta": "Try Sana with a shopper question",
+  "brief": "Sana answers product questions across sampled grocery, air fryer and perfume listings, then shares the exact product link and checkout guidance."
+}
