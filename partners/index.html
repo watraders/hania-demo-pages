@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hania Partners: build AI agents for your clients</title>
+<meta name="description" content="For AI automation experts, marketing agencies, performance marketers and companies. Build AI agents on Hania, keep your fees, and earn 20% of each client's subscription for six paid months.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Same tokens as the two quiz pages, so the doors feel like one site. Amber marks only the next action. */
+:root{
+  --bg:#fefbf8; --surface:#ffffff; --ink:#17130f; --muted:#5f564d; --line:#e7ddd2;
+  --amber:#e89a3c; --amber-ink:#b56d17; --on-amber:#17130f; --band:#17130f; --band-ink:#f5eee6;
+  --display:"Inter Tight","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#15110d; --surface:#1e1914; --ink:#f3ece4; --muted:#b3a698; --line:#352c24;
+  --amber-ink:#f0b065; --band:#0d0a08; --band-ink:#f3ece4; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0;max-width:65ch}
+a{color:var(--amber-ink)}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+section{padding-block:4rem}
+.preview{background:var(--ink);color:var(--bg);text-align:center;font-size:.85rem;padding:.5rem 1rem}
+.hero{background:var(--band);color:var(--band-ink);padding-block:4rem 3.5rem;border-bottom:3px solid var(--amber)}
+.hero .wrap{display:grid;gap:1.4rem}
+.hero .eyebrow{color:var(--amber)}
+.hero h1{font-size:clamp(2.2rem,6vw,3.9rem);font-weight:800;max-width:18ch}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lede{font-size:1.15rem;opacity:.85}
+.btn{display:inline-block;background:var(--amber);color:var(--on-amber);font-weight:600;padding:.85rem 1.35rem;border-radius:6px;border:0;font-size:1rem;cursor:pointer;font-family:var(--body);text-decoration:none}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--amber-ink);outline-offset:2px}
+.note{font-size:.9rem;color:var(--muted)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1.8rem}
+.door{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:1.3rem;display:grid;gap:.55rem;align-content:start;text-decoration:none;color:var(--ink);min-width:0}
+.door:hover{border-color:var(--amber)}
+.door .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--amber-ink)}
+.door p{font-size:.93rem;color:var(--muted)}
+.door ul{margin:.2rem 0 0;padding-left:1.1rem;font-size:.88rem;color:var(--muted);display:grid;gap:.2rem}
+.door .go{font-weight:600;color:var(--amber-ink);margin-top:.3rem}
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.6rem}
+.pain{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.1rem;font-weight:500}
+.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:1.6rem}
+.offer ul{margin:0;padding-left:1.1rem;display:grid;gap:.55rem}
+.money{background:var(--band);color:var(--band-ink);padding-block:2.6rem}
+.money .wrap{display:grid;gap:1.4rem}
+.money .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+.fact{display:grid;gap:.3rem}
+.fact b{font-family:var(--display);font-size:2rem;line-height:1;color:var(--amber)}
+.fact span{font-size:.92rem;opacity:.85}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.6rem;counter-reset:s}
+.step{border-top:3px solid var(--amber);padding-top:.8rem;display:grid;gap:.35rem}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:.75rem;color:var(--amber-ink)}
+.step p{font-size:.93rem;color:var(--muted)}
+.show{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1.6rem}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.1rem;display:grid;gap:.35rem;align-content:start}
+.case .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink)}
+.case p{font-size:.9rem;color:var(--muted)}
+.faq h3{margin-top:2rem;font-size:.8rem;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+details{border-top:1px solid var(--line);padding-block:1rem}
+.faq-group details:last-child{border-bottom:1px solid var(--line)}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:.6rem;color:var(--muted)}
+form{display:grid;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.4rem;margin-top:1.4rem;max-width:720px}
+label{display:grid;gap:.3rem;font-size:.9rem;font-weight:500}
+input,textarea{font:inherit;padding:.65rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.check input{width:auto;margin-top:.3rem}
+.ferr{color:#c0392b;font-size:.92rem;font-weight:500}
+.next{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:6px;padding:1.2rem;display:grid;gap:.7rem;max-width:720px;margin-top:1.4rem}
+.next ol{margin:0;padding-left:1.2rem;display:grid;gap:.35rem}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.final{background:var(--band);color:var(--band-ink);text-align:center}
+.final .wrap{display:grid;gap:1rem;justify-items:center}
+.final p{opacity:.85}
+.fine{font-size:.82rem;color:var(--muted);max-width:80ch}
+footer{padding-block:2rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:no-preference){.btn,.door{transition:transform .15s,border-color .15s}.btn:hover,.door:hover{transform:translateY(-1px)}}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Hania Partner Program</div>
+    <h1>Your clients want AI that does the work. <em>Sell it, bill it, get paid every month.</em></h1>
+    <p class="lede">For AI automation experts, marketing agencies, performance marketers and companies. Build your clients' AI agents on Hania and keep your own fees. When your client pays Hania, we pay you 20% of their subscription every month for their first six paid months.</p>
+    <div class="cta"><a class="btn" href="#doors">Find your path</a><a class="btn ghost" href="#faq">Read the FAQ</a></div>
+  </div>
+</header>
+
+<section id="doors">
+  <div class="wrap">
+    <div class="eyebrow">Start here</div>
+    <h2>Which one sounds like you?</h2>
+    <p class="note" style="margin-top:.5rem">Pick one. Each path is a short quiz that ends with a straight answer and a next step.</p>
+    <div class="doors">
+      <a class="door" href="builder.html">
+        <div class="k">AI AUTOMATION EXPERT</div>
+        <h3>You build automations and agents for clients</h3>
+        <p>n8n, Make, Zapier, GoHighLevel or code. Stop rebuilding the same plumbing for every client.</p>
+        <ul><li>Voice and omnichannel lead intake</li><li>Sales and support across WhatsApp, web and phone</li><li>Store support and order follow-up</li><li>Connect odd software from its API docs</li></ul>
+        <span class="go">Take the builder quiz &rarr;</span>
+      </a>
+      <a class="door" href="marketing.html">
+        <div class="k">MARKETING AGENCY</div>
+        <h3>You run social and content for clients</h3>
+        <p>Your team keeps strategy and approvals. Agents take the drafts, posting, replies and reports.</p>
+        <ul><li>Social media agents that post and reply</li><li>Blog and SEO content in the client's voice</li><li>Nothing posts without your team's yes</li></ul>
+        <span class="go">Take the agency quiz &rarr;</span>
+      </a>
+      <a class="door" href="marketing.html?track=ads">
+        <div class="k">PERFORMANCE MARKETER</div>
+        <h3>You run paid ads for clients</h3>
+        <p>An agent reads each client's campaigns every morning and sends a per-ad report.</p>
+        <ul><li>Daily campaign checks and reports</li><li>Lead follow-up from ad forms and DMs</li><li>No budget change without a yes</li></ul>
+        <span class="go">Take the agency quiz &rarr;</span>
+      </a>
+      <a class="door" href="#company">
+        <div class="k">COMPANY</div>
+        <h3>You want AI agents in your own business</h3>
+        <p>Tell us the job you want done. We'll show you how an agent would do it, or connect you with a partner.</p>
+        <ul><li>Customer support and sales</li><li>Lead intake and follow-up</li><li>Social media and reporting</li></ul>
+        <span class="go">Tell us what you need &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Sound familiar?</div>
+    <h2>The work is good. The model behind it isn't.</h2>
+    <div class="pains">
+      <div class="pain">Clients keep asking "can you add AI?" and every answer starts from scratch.</div>
+      <div class="pain">You rebuild the same WhatsApp, web chat and phone plumbing for every client.</div>
+      <div class="pain">Revenue stops at handover. The project ends, and so does the money.</div>
+      <div class="pain">Chatbot tools only answer questions. Clients want leads captured, orders taken and the CRM updated at 2 AM.</div>
+    </div>
+    <p style="margin-top:1.6rem;font-size:1.1rem;font-weight:500;border-left:3px solid var(--amber);padding-left:1rem">Most AI just answers. Hania finishes the job.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">The offer</div>
+    <h2>Plain terms.</h2>
+    <div class="offer">
+      <ul>
+        <li><b>You own the client.</b> Set your price for setup and care. You keep all of it.</li>
+        <li><b>20% from us</b> of the client's paid Hania plan, every month, for their first six paid months, while they pay.</li>
+        <li><b>Your client pays Hania directly.</b> They subscribe and give you access. You bill your build and care at your price.</li>
+        <li><b>Just introducing a client?</b> Same 20%.</li>
+      </ul>
+      <ul>
+        <li><b>We build your first client agent with you.</b> Free.</li>
+        <li><b>We stay in our lane.</b> We never sell to your clients or go around you.</li>
+        <li><b>Repeat work, passed on.</b> When we have work we don't take on, we pass it to partners who look after clients well. Not a guaranteed pipeline.</li>
+        <li><b>No white-label.</b> Clients use Hania directly, the way they'd use Zapier or Make. You own the relationship and the work.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="money">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--amber)">The money, per client. An example. You set your prices.</div>
+    <div class="row">
+      <div class="fact"><b>$750</b><span>Your setup fee, once. Yours to keep.</span></div>
+      <div class="fact"><b>$250/mo</b><span>Your monthly care fee. Yours to keep.</span></div>
+      <div class="fact"><b>+20%</b><span>Of the client's Hania plan, from us, every month for six paid months.</span></div>
+    </div>
+    <p style="opacity:.85">Ten clients a year: $7,500 in setup fees, $2,500 a month in care, and our commission on top. Plan prices are on <a href="https://hania.ai/pricing" style="color:var(--amber)">hania.ai/pricing</a>.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">How to start</div>
+    <h2>Three steps.</h2>
+    <div class="steps">
+      <div class="step"><h3>Take your quiz</h3><p>Pick your door above. About 90 seconds. You get a straight answer on fit.</p></div>
+      <div class="step"><h3>Build one real agent</h3><p>Sign up free, no card. Build one agent for a real business, yours or a client's, and tell us what worked and what didn't.</p></div>
+      <div class="step"><h3>Pick one client</h3><p>We build their agent with you. They subscribe, you bill your work, and we pay your 20% monthly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Running on Hania right now</div>
+    <h2>Real businesses. Real agents. Working today.</h2>
+    <div class="show">
+      <div class="case"><div class="k">Four agents, one store</div><h3>BargainHunt.pk</h3><p>An online store in Pakistan. A sales and support agent answers shoppers on web, Instagram and Messenger: 922 conversations in 40 days. A COD rescue agent checks courier status and messages buyers on WhatsApp before a cash-on-delivery parcel is refused. Ops dashboard and bookkeeping agents keep the numbers current every day.</p></div>
+      <div class="case"><div class="k">Lead intake and qualifying</div><h3>Windows and doors companies, Canada</h3><p>An AI lead intake specialist captures every caller and website visitor, qualifies them, saves them to the CRM and books the in-home assessment with sales.</p></div>
+      <div class="case"><div class="k">Blog writing agents</div><h3>hania.ai, blacklistguard.com, leanpbx.com, globosmartservices.com</h3><p>Each site has an agent that researches and writes long-form posts in the founder's voice, then publishes them.</p></div>
+      <div class="case"><div class="k">Social media agent</div><h3>Tampa Florida Judo</h3><p>A martial arts academy in Florida. Posts the academy's own photos to Instagram. Never stock or AI images, by the owner's rule.</p></div>
+      <div class="case"><div class="k">Social media agent</div><h3>Omar Aftab Memorial Trust</h3><p>An education charity in Lahore. Posts daily to Facebook and Instagram from the trust's real photo library.</p></div>
+      <div class="case"><div class="k">Ads manager agent</div><h3>Hi Five Chicken, Abbotsford</h3><p>A restaurant in British Columbia. Reads the live Meta campaign every morning and sends the owner a per-ad report. Read-only.</p></div>
+      <div class="case"><div class="k">Social media agent</div><h3>BlacklistGuard</h3><p>An email deliverability platform. Posts every day, including narrated Reels, and checks each claim against the product's own docs first.</p></div>
+      <div class="case"><div class="k">Social media agents</div><h3>LeanPBX</h3><p>A business phone company. One agent posts daily. A second reads the results and tells it what to do next.</p></div>
+      <div class="case"><div class="k">Social media agent</div><h3>Hania</h3><p>An AI agent platform. Builds a Reel three times a week from stock footage, generated music and a branded end card, then publishes it.</p></div>
+      <div class="case"><div class="k">System administrator agent</div><h3>A production server</h3><p>Logs in every morning, runs health and security checks, and emails only when something changes. Read-only.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0" class="faq">
+  <div class="wrap">
+    <div class="eyebrow">Questions</div>
+    <h2>What partners ask us.</h2>
+
+    <h3>The partnership</h3>
+    <div class="faq-group">
+      <details><summary>How does the partnership work?</summary><p>You bring the client and own the relationship. You set your price and keep 100% of your setup and monthly fees. When your client pays Hania directly, we pay you 20% of their paid subscription for their first six paid months. We build your first client agent with you, free.</p></details>
+      <details><summary>Is the 20% your cut or mine?</summary><p>It's what Hania pays you. We take nothing from your fees.</p></details>
+      <details><summary>What is the 20% calculated on?</summary><p>The client's paid monthly Hania plan, when the client pays Hania directly. Not the free plan, not usage credits or top-ups, and not your own fees. Plan prices are on <a href="https://hania.ai/pricing">hania.ai/pricing</a>.</p></details>
+      <details><summary>If I pay for my clients' subscriptions myself, do I still get the 20%?</summary><p>No. The 20% rewards bringing new paying subscribers, so it applies when your client pays Hania directly. You can pay for clients yourself and bill them, but there's no commission on accounts you pay for.</p></details>
+      <details><summary>What if the client cancels, upgrades or downgrades?</summary><p>Your 20% follows what the client actually pays. If they upgrade or downgrade, it follows the new plan price. If they cancel, commission stops from that month. Only paid months count, so a paused month doesn't use up one of your six.</p></details>
+      <details><summary>How are my clients tracked to me?</summary><p>Clients who sign up through your partner link are credited to you. The link remembers them for 30 days.</p></details>
+      <details><summary>How do I get paid?</summary><p>Monthly, after your client pays. Payment details are in the <a href="/terms">Partner Terms</a>.</p></details>
+      <details><summary>Do I own the client?</summary><p>Your client becomes a Hania customer, because they subscribe and pay Hania directly. Your work for them stays yours: we never go after your build, setup or support work with that client. See section 4 of the <a href="/terms">Partner Terms</a>.</p></details>
+      <details><summary>Is there a partner agreement?</summary><p>Yes. Read the <a href="/terms">Partner Terms (v1.0)</a>. You accept them by ticking the box when you apply.</p></details>
+      <details><summary>Who handles support?</summary><p>We support the platform. You support your client. We build the first one with you. After that, if you need help with a custom integration, we scope it and quote you.</p></details>
+      <details><summary>Will you send me clients?</summary><p>Sometimes. When we have repeat work we don't take on, we pass it to partners who look after clients well. It's not a guaranteed pipeline.</p></details>
+      <details><summary>Are there targets or fees to join?</summary><p>No sales targets and no fee to join. Your clients pay the normal Hania plan.</p></details>
+    </div>
+
+    <h3>Selling it to clients</h3>
+    <div class="faq-group">
+      <details><summary>Can I white-label it?</summary><p>Not right now. Your clients use Hania directly, like they'd use Zapier or Make, and you own the relationship and the setup work.</p></details>
+      <details><summary>I don't want my clients to see Hania. Can you hide it?</summary><p>Think of Hania the way you think of Zapier, Make or n8n. You already put those on a client's bill and nobody asks you to hide them. Your client isn't paying for the tool. They're paying for you: you work out their process, design the agents and keep them running. Hania is where those agents live.</p></details>
+      <details><summary>Can I run several clients?</summary><p>Yes. Each client sits in its own workspace with its own access. Build it once, charge monthly, and do it again for the next one.</p></details>
+    </div>
+
+    <h3>The product</h3>
+    <div class="faq-group">
+      <details><summary>What is Hania?</summary><p>You describe the AI employee you need. Hania builds it, connects it to your systems and puts it to work on the phone, WhatsApp, your website and more. Most AI just answers. Hania finishes the job.</p></details>
+      <details><summary>Is it a chatbot?</summary><p>No. Every assistant on Hania is an agent. The one that answers customers can also be given a job: on a schedule, from a webhook or from an API call.</p></details>
+      <details><summary>Do I need to code?</summary><p>No. Ask the assistant in a sentence, describe the agent with AI, start from one of 100+ ready-made roles, or walk the wizard yourself. If you do code, there's an API.</p></details>
+      <details><summary>Which channels does it work on?</summary><p>Ten, with one agent across all of them: phone, browser voice, web chat, WhatsApp, Messenger, Instagram, Telegram, Slack, email and SMS. Plus an API.</p></details>
+      <details><summary>Does it just talk, or actually do things?</summary><p>It takes action: looks up the order, books the visit, updates the CRM, posts the content. More than 60 built-in tools, plus any API or MCP server you connect.</p></details>
+      <details><summary>My client's software is niche. Can it connect?</summary><p>Point it at the software's API documentation and it builds a working tool from it, no code.</p></details>
+      <details><summary>We already use n8n, Make or Zapier. Why Hania?</summary><p>Keep them. Plug them in and your agent drives them. Hania is where the agent itself lives: the channels, the memory, the phone number and the approvals.</p></details>
+      <details><summary>Which AI models does it run on?</summary><p>The leading models from OpenAI, Anthropic, Google and xAI. You pick the model for each agent.</p></details>
+      <details><summary>What stops it doing something it shouldn't?</summary><p>You set each tool to Allow, Ask first or Block. On Ask first, reading runs freely and every change waits for a person. Every agent change is versioned and can be restored.</p></details>
+      <details><summary>Is client data safe?</summary><p>Credentials are encrypted at rest, sign-in has two-factor, API keys are scoped, and a standard DPA is available for every account.</p></details>
+      <details><summary>Will it make mistakes?</summary><p>Like any AI, it can make mistakes. That's why you choose what it can do alone and what waits for a person, and your team can take over any chat.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="company" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">For companies</div>
+    <h2>Tell us the job you want an agent to do.</h2>
+        <form id="cf" novalidate>
+      <div class="frow"><label for="cname">Your name<input id="cname" autocomplete="name" required></label><label for="corg">Company<input id="corg" autocomplete="organization"></label></div>
+      <div class="frow"><label for="cemail">Work email<input id="cemail" type="email" autocomplete="email" required></label><label for="cphone">WhatsApp, with country code (optional)<input id="cphone" inputmode="tel" autocomplete="tel" placeholder="+1 555 123 4567"></label></div>
+      <label for="csite">Website<input id="csite" inputmode="url" placeholder="https://"></label>
+      <label for="cjob">What job should the agent do?<textarea id="cjob" rows="3" placeholder="e.g. answer WhatsApp enquiries and book site visits"></textarea></label>
+      <label class="check"><input type="checkbox" id="cconsent"> <span>Hania can contact me on WhatsApp or email about this. I can unsubscribe any time.</span></label>
+      <p class="ferr" id="cerr" role="alert" hidden></p>
+      <input id="chp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="btn" type="submit">Send</button>
+    </form>
+    <div class="next" id="cthanks" hidden>
+      <b>Thanks. We've got it.</b>
+      <p>While you wait, see Hania for yourself:</p>
+      <ol><li>Sign up free. No card needed.</li><li>Build one agent for the job you described.</li><li>Tell us on WhatsApp what worked and what didn't.</li></ol>
+      <div class="cta"><a class="btn" href="https://hania.ai/console/?plan=free&ref=partners-company" target="_blank" rel="noopener">Sign up free</a><a class="btn ghost" href="https://wa.me/923018454450?text=I%20tried%20Hania.%20Here%20is%20my%20feedback%3A" target="_blank" rel="noopener">Send feedback on WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Pick one client this month. We'll build it together.</h2>
+    <p>About 90 seconds to find your path.</p>
+    <a class="btn" href="#doors">Find your path</a>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <p class="fine">Commission is 20% of the paid Hania plan a client buys and pays for directly. It excludes the free plan, usage and credits. It is paid monthly after the client pays, for the client's first six paid months. Agents run under the Hania name. You set your own pricing for your work. Full details: <a href="/terms">Partner Terms</a>.</p>
+  <p style="margin-top:.8rem">Hania.ai · <a href="https://wa.me/923018454450">WhatsApp +92 301 8454450</a> · Privacy policy will be linked here before launch.</p>
+</div></footer>
+
+<script src="send.js"></script>
+<script>
+document.getElementById('cf').onsubmit=function(e){e.preventDefault();
+ var er=document.getElementById('cerr'),nm=document.getElementById('cname').value.trim(),em=document.getElementById('cemail').value.trim();
+ if(!nm){er.textContent='Please add your name.';er.hidden=false;return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent='That email doesn\'t look right. Please check it and try again.';er.hidden=false;return;}
+ window.haniaSend&&haniaSend({name:nm,email:em,door:'company',result:'Company enquiry',organization:document.getElementById('corg').value,whatsapp:document.getElementById('cphone').value,link:document.getElementById('csite').value,first_client:document.getElementById('cjob').value,consent:document.getElementById('cconsent').checked,website_hp:document.getElementById('chp').value});
+ this.hidden=true;var t=document.getElementById('cthanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'});};
+</script>
+</body>
+</html>
